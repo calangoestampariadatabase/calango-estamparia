@@ -8,7 +8,9 @@ export default function AddCatalogo() {
   const [modalIndex, setModalIndex] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
 
-  const MAX_ITEMS = 600;
+  // Teto de 1000: o Supabase devolve no máximo 1000 linhas por consulta,
+  // e o painel e o /catalogo leem o catálogo sem paginação.
+  const MAX_ITEMS = 1000;
   const MAX_IMAGES = 3;
 
   const CATEGORY_OPTIONS = [
@@ -53,7 +55,7 @@ export default function AddCatalogo() {
   // ============================================================
   function addItem() {
     if (items.length >= MAX_ITEMS) {
-      alert("Você atingiu o limite máximo de 600 itens.");
+      alert(`Você atingiu o limite máximo de ${MAX_ITEMS} itens.`);
       return;
     }
 
